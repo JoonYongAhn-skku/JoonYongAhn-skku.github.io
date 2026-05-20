@@ -3,87 +3,72 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AhnJoonYong — Portfolio</title>
+<title>Ahn Joon Yong — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a0c;
-    --surface: #131318;
-    --surface-2: #1a1a22;
-    --line: rgba(236, 232, 224, 0.08);
-    --text: #ece8e0;
-    --text-dim: #8a8580;
-    --accent-warm: #ff9a5a;
-    --accent-cool: #5ce4ff;
-    --accent-rose: #ff6b9d;
+    --bg: #f5f1e8;
+    --surface: #ffffff;
+    --text: #1a1715;
+    --text-dim: #6b665e;
+    --text-faint: #9a9489;
+    --accent: #b8410e;
+    --line: rgba(26, 23, 21, 0.1);
+    --line-soft: rgba(26, 23, 21, 0.06);
     --serif: 'Fraunces', 'Times New Roman', serif;
-    --sans: 'DM Sans', system-ui, sans-serif;
+    --sans: 'Inter', system-ui, sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
   }
-
+ 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-
+ 
   body {
     background: var(--bg);
     color: var(--text);
     font-family: var(--sans);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.6;
     overflow-x: hidden;
-    position: relative;
+    -webkit-font-smoothing: antialiased;
   }
-
-  /* Grain overlay for atmosphere */
+ 
+  /* Very subtle paper texture */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 1;
-    opacity: 0.4;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
   }
-
-  /* Ambient gradient orbs */
-  .orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.25;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .orb-1 { width: 500px; height: 500px; background: var(--accent-warm); top: -200px; right: -100px; }
-  .orb-2 { width: 400px; height: 400px; background: var(--accent-cool); bottom: 20%; left: -150px; opacity: 0.15; }
-  .orb-3 { width: 300px; height: 300px; background: var(--accent-rose); top: 50%; right: 30%; opacity: 0.12; }
-
+ 
   /* Navigation */
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 50;
-    padding: 24px 48px;
+    padding: 22px 56px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background: rgba(245, 241, 232, 0.85);
     backdrop-filter: blur(20px);
-    background: rgba(10, 10, 12, 0.6);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line-soft);
   }
-
+ 
   .nav-logo {
     font-family: var(--serif);
     font-style: italic;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 400;
     letter-spacing: -0.02em;
   }
-  .nav-logo span { color: var(--accent-warm); }
-
+ 
   .nav-links {
     display: flex;
     gap: 36px;
@@ -92,538 +77,508 @@
   .nav-links a {
     color: var(--text-dim);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 12px;
     font-family: var(--mono);
     letter-spacing: 0.05em;
     transition: color 0.3s;
-    position: relative;
   }
-  .nav-links a:hover { color: var(--text); }
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -4px; left: 0;
-    width: 0; height: 1px;
-    background: var(--accent-warm);
-    transition: width 0.3s;
-  }
-  .nav-links a:hover::after { width: 100%; }
-
+  .nav-links a:hover { color: var(--accent); }
+ 
   /* Sections */
   section {
     position: relative;
     z-index: 2;
-    padding: 120px 48px;
-    max-width: 1280px;
+    padding: 140px 56px;
+    max-width: 1240px;
     margin: 0 auto;
   }
-
-  .section-label {
+ 
+  .section-num {
     font-family: var(--mono);
-    font-size: 12px;
-    color: var(--accent-warm);
+    font-size: 11px;
+    color: var(--text-faint);
     letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 32px;
+    margin-bottom: 56px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
+    text-transform: uppercase;
   }
-  .section-label::before {
+  .section-num::after {
     content: '';
-    width: 32px;
+    flex: 1;
     height: 1px;
-    background: var(--accent-warm);
+    background: var(--line);
+    max-width: 240px;
   }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    padding-top: 160px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .hero h1 {
-    font-family: var(--serif);
-    font-size: clamp(60px, 11vw, 180px);
-    font-weight: 300;
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-    margin: 24px 0 32px;
-  }
-  .hero h1 .italic {
-    font-style: italic;
-    background: linear-gradient(120deg, var(--accent-warm), var(--accent-rose) 60%, var(--accent-cool));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px 48px;
-    margin-top: 24px;
-    font-family: var(--mono);
-    font-size: 13px;
+  .section-num span:last-child {
     color: var(--text-dim);
   }
-  .hero-meta span { display: flex; align-items: center; gap: 8px; }
-  .hero-meta .dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--accent-cool);
-    box-shadow: 0 0 12px var(--accent-cool);
-    animation: pulse 2s ease-in-out infinite;
+ 
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    padding-top: 180px;
+    padding-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+ 
+  .hero-top {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
   }
-
-  /* ABOUT */
-  .about-grid {
+  .hero-top span:nth-child(2) { color: var(--accent); }
+ 
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(64px, 13vw, 220px);
+    font-weight: 300;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    margin: 40px 0;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+ 
+  .hero-bottom {
     display: grid;
-    grid-template-columns: 1fr 1.4fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: end;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+ 
+  .hero-info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .hero-info dt { color: var(--text-faint); text-transform: uppercase; font-size: 10px; padding-top: 2px; }
+  .hero-info dd { color: var(--text); }
+ 
+  .hero-canvas {
+    width: 100%;
+    height: 180px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    display: block;
+  }
+ 
+  /* ABOUT — two column */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
     gap: 80px;
     align-items: start;
   }
-  .about-title {
+  .col-heading {
     font-family: var(--serif);
-    font-size: clamp(36px, 5vw, 64px);
+    font-size: clamp(32px, 4.2vw, 56px);
     font-weight: 300;
-    line-height: 1;
+    line-height: 1.05;
     letter-spacing: -0.03em;
   }
-  .about-title em {
+  .col-heading em {
     font-style: italic;
-    color: var(--accent-warm);
+    color: var(--accent);
   }
-  .about-body p {
+  .col-body p {
     font-size: 19px;
     line-height: 1.65;
     color: var(--text);
-    margin-bottom: 20px;
-    font-weight: 300;
-  }
-  .about-body p:last-child { color: var(--text-dim); }
-
-  /* PROJECTS */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-top: 48px;
-  }
-  .project-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 40px 36px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-    cursor: pointer;
-  }
-  .project-card:nth-child(odd) { transform: translateY(0); }
-  .project-card:nth-child(even) { transform: translateY(48px); }
-
-  .project-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 154, 90, 0.12), transparent 60%);
-    opacity: 0;
-    transition: opacity 0.4s;
-    pointer-events: none;
-  }
-  .project-card:hover::before { opacity: 1; }
-  .project-card:hover {
-    border-color: rgba(255, 154, 90, 0.4);
-    transform: translateY(-8px);
-  }
-  .project-card:nth-child(even):hover { transform: translateY(40px); }
-
-  .project-number {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 0.2em;
-  }
-  .project-title {
-    font-family: var(--serif);
-    font-size: 32px;
-    font-weight: 400;
-    margin: 16px 0 12px;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  .project-title .italic {
-    font-style: italic;
-    color: var(--accent-warm);
-  }
-  .project-desc {
-    color: var(--text-dim);
-    font-size: 15px;
-    line-height: 1.6;
-    margin-bottom: 24px;
-  }
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: auto;
-  }
-  .tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 5px 10px;
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    color: var(--text-dim);
-    letter-spacing: 0.05em;
-  }
-
-  .project-arrow {
-    position: absolute;
-    top: 40px;
-    right: 36px;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.4s;
-    color: var(--text-dim);
-  }
-  .project-card:hover .project-arrow {
-    transform: translate(4px, -4px);
-    color: var(--accent-warm);
-  }
-
-  /* SKILLS */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 48px;
-    margin-top: 48px;
-  }
-  .skill-group h3 {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 24px;
     font-weight: 400;
     margin-bottom: 24px;
-    color: var(--accent-warm);
   }
-  .skill-list {
-    list-style: none;
+  .col-body p:last-child { color: var(--text-dim); margin-bottom: 0; }
+ 
+  /* FOCUS — list of interest areas */
+  .focus-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    margin-top: 56px;
   }
-  .skill-list li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 12px;
+  .focus-row {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 32px;
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+    transition: padding 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .focus-row:last-child {
     border-bottom: 1px solid var(--line);
-    font-size: 15px;
-    transition: color 0.3s, border-color 0.3s;
   }
-  .skill-list li:hover {
-    color: var(--accent-cool);
-    border-bottom-color: var(--accent-cool);
+  .focus-row:hover {
+    padding-left: 20px;
   }
-  .skill-list li span {
+  .focus-row:hover .focus-name {
+    color: var(--accent);
+  }
+  .focus-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.15em;
+  }
+  .focus-name {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4.5vw, 48px);
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    transition: color 0.5s;
+  }
+  .focus-name em {
+    font-style: italic;
+  }
+  .focus-kr {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text-faint);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+ 
+  /* TOOLS */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 56px;
+  }
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 40px 32px;
+    transition: all 0.4s;
+    position: relative;
+  }
+  .tool-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-6px);
+  }
+  .tool-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.15em;
+    margin-bottom: 28px;
+  }
+  .tool-name {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+  .tool-cat {
     font-family: var(--mono);
     font-size: 11px;
     color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
-
+ 
+  /* NEXT — career direction statement */
+  .next-section {
+    padding: 180px 56px 140px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+    margin-top: 100px;
+  }
+  .next-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .next-statement {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6.5vw, 96px);
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .next-statement em {
+    font-style: italic;
+    color: var(--accent);
+  }
+ 
   /* CONTACT */
   .contact {
     text-align: center;
-    padding: 160px 48px 80px;
+    padding: 120px 56px 80px;
   }
-  .contact h2 {
+  .contact-prompt {
     font-family: var(--serif);
-    font-size: clamp(48px, 8vw, 120px);
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    margin: 32px 0 48px;
-  }
-  .contact h2 em {
     font-style: italic;
-    background: linear-gradient(120deg, var(--accent-warm), var(--accent-rose));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 300;
+    color: var(--text-dim);
+    margin-bottom: 32px;
   }
   .contact-email {
     display: inline-block;
     font-family: var(--serif);
-    font-size: clamp(20px, 3vw, 28px);
+    font-size: clamp(28px, 5vw, 60px);
+    font-weight: 300;
     color: var(--text);
     text-decoration: none;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--text-dim);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--text);
+    letter-spacing: -0.02em;
     transition: all 0.4s;
   }
   .contact-email:hover {
-    color: var(--accent-warm);
-    border-bottom-color: var(--accent-warm);
-    letter-spacing: 0.02em;
+    color: var(--accent);
+    border-bottom-color: var(--accent);
   }
-  .contact-links {
-    display: flex;
-    justify-content: center;
-    gap: 32px;
-    margin-top: 56px;
-    font-family: var(--mono);
-    font-size: 13px;
-  }
-  .contact-links a {
-    color: var(--text-dim);
-    text-decoration: none;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transition: color 0.3s;
-    position: relative;
-  }
-  .contact-links a:hover { color: var(--accent-warm); }
-
+ 
   footer {
     border-top: 1px solid var(--line);
-    padding: 32px 48px;
+    padding: 28px 56px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-family: var(--mono);
     font-size: 11px;
-    color: var(--text-dim);
+    color: var(--text-faint);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     position: relative;
     z-index: 2;
   }
-
+ 
   /* Reveal animation */
   @keyframes rise {
-    from { opacity: 0; transform: translateY(40px); }
+    from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .hero h1, .hero-meta, .section-label, .about-grid, .projects-grid, .skills-grid {
-    animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  .hero-top, .hero h1, .hero-bottom, .section-num, .two-col, .focus-list, .tools-grid, .next-statement {
+    animation: rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
-  .hero h1 { animation-delay: 0.1s; }
-  .hero-meta { animation-delay: 0.4s; }
-
+  .hero-top { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero-bottom { animation-delay: 0.55s; }
+ 
   /* Responsive */
   @media (max-width: 900px) {
-    nav { padding: 20px 24px; }
-    .nav-links { gap: 20px; }
-    .nav-links a { font-size: 11px; }
-    section { padding: 80px 24px; }
-    .about-grid { grid-template-columns: 1fr; gap: 32px; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .project-card:nth-child(even) { transform: translateY(0); }
-    .project-card:nth-child(even):hover { transform: translateY(-8px); }
-    .skills-grid { grid-template-columns: 1fr; gap: 32px; }
-    .contact-links { flex-wrap: wrap; gap: 20px; }
-  }
-
-  @media (max-width: 600px) {
-    .nav-logo { font-size: 18px; }
-    .nav-links { display: none; }
-    .hero-meta { gap: 12px 24px; }
-    .hero-meta span { font-size: 11px; }
+    nav { padding: 18px 24px; }
+    .nav-links { gap: 18px; }
+    .nav-links a { font-size: 10px; }
+    section { padding: 90px 24px; }
+    .hero { padding-top: 140px; padding-bottom: 60px; }
+    .hero h1 { margin: 28px 0; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 28px; }
+    .hero-canvas { height: 120px; }
+    .two-col { grid-template-columns: 1fr; gap: 32px; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .focus-row { grid-template-columns: 50px 1fr; gap: 16px; padding: 26px 0; }
+    .focus-row:hover { padding-left: 10px; }
+    .focus-kr { grid-column: 2; padding-left: 0; font-size: 14px; }
+    .next-section { padding: 100px 24px 80px; margin-top: 60px; }
+    .contact { padding: 80px 24px 60px; }
+    footer { padding: 22px 24px; flex-direction: column; gap: 10px; }
   }
 </style>
 </head>
 <body>
-
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
-
+ 
 <nav>
-  <div class="nav-logo">ahn<span>.</span>joonyong</div>
+  <div class="nav-logo">Ahn Joon Yong</div>
   <ul class="nav-links">
     <li><a href="#about">about</a></li>
-    <li><a href="#work">work</a></li>
-    <li><a href="#skills">skills</a></li>
+    <li><a href="#focus">focus</a></li>
+    <li><a href="#tools">tools</a></li>
     <li><a href="#contact">contact</a></li>
   </ul>
 </nav>
-
+ 
 <section class="hero" id="hero">
-  <div class="section-label">portfolio / 2026</div>
+  <div class="hero-top">
+    <span>Portfolio / 2026</span>
+    <span>● Currently studying</span>
+    <span>Seoul, KR</span>
+  </div>
+ 
   <h1>
-    AhnJoonYong,<br>
-    creating <span class="italic">quietly</span><br>
-    in seoul.
+    Ahn<br>
+    Joon <em>Yong</em>.
   </h1>
-  <div class="hero-meta">
-    <span><span class="dot"></span>available for collaboration</span>
-    <span>film, tv & multimedia · skku</span>
-    <span>seoul, 37.5°n</span>
+ 
+  <div class="hero-bottom">
+    <dl class="hero-info">
+      <dt>Age</dt><dd>26</dd>
+      <dt>Status</dt><dd>Undergraduate Student</dd>
+      <dt>School</dt><dd>Sungkyunkwan University</dd>
+      <dt>Major</dt><dd>Film &amp; Media · 영상학과</dd>
+    </dl>
+    <canvas class="hero-canvas" id="canvas"></canvas>
   </div>
 </section>
-
+ 
 <section id="about">
-  <div class="section-label">about</div>
-  <div class="about-grid">
-    <h2 class="about-title">A student, a <em>builder</em>, and someone who reads too much.</h2>
-    <div class="about-body">
-      <p>I'm a Film, TV & Multimedia student at Sungkyunkwan University with a focus on human-centered storytelling. I gravitate toward projects where the visual language matters as much as the narrative underneath.</p>
-      <p>Outside of set, I spend time visiting small galleries in Hongdae, studying cinematography, and slowly working through the back catalog of every Criterion film I've bookmarked since 2022.</p>
+  <div class="section-num"><span>01</span><span>About</span></div>
+  <div class="two-col">
+    <h2 class="col-heading">Working across <em>moving image</em> and interactive media.</h2>
+    <div class="col-body">
+      <p>I'm a 26-year-old film &amp; media student at Sungkyunkwan University. My work moves across film, documentary, interactive art, and e-sports.</p>
+      <p>I'm currently building a path toward the art exhibition field — working primarily in Premiere Pro, After Effects, and TouchDesigner.</p>
     </div>
   </div>
 </section>
-
-<section id="work">
-  <div class="section-label">selected work</div>
-  <h2 class="about-title" style="max-width: 700px; margin-bottom: 16px;">Stories I've <em>shot</em>, cut, and re-cut.</h2>
-
-  <div class="projects-grid">
-
-    <div class="project-card">
-      <div class="project-arrow">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M7 17L17 7M17 7H7M17 7V17"/>
-        </svg>
-      </div>
-      <div class="project-number">01 / 04</div>
-      <h3 class="project-title">Late <span class="italic">Bloom</span></h3>
-      <p class="project-desc">A 14-minute short film about a retired florist and her last delivery. Shot on Sony FX3 across two weekends in Seongbuk-dong. Selected for the 2025 SKKU Student Film Showcase.</p>
-      <div class="project-tags">
-        <span class="tag">Short Film</span>
-        <span class="tag">Director</span>
-        <span class="tag">DaVinci Resolve</span>
-      </div>
+ 
+<section id="focus">
+  <div class="section-num"><span>02</span><span>Focus</span></div>
+  <h2 class="col-heading" style="max-width: 720px;">Four directions I keep <em>returning</em> to.</h2>
+ 
+  <div class="focus-list">
+    <div class="focus-row">
+      <div class="focus-num">— 01</div>
+      <div class="focus-name"><em>Film</em></div>
+      <div class="focus-kr">영화</div>
     </div>
-
-    <div class="project-card">
-      <div class="project-arrow">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M7 17L17 7M17 7H7M17 7V17"/>
-        </svg>
-      </div>
-      <div class="project-number">02 / 04</div>
-      <h3 class="project-title">Static <span class="italic">Rooms</span></h3>
-      <p class="project-desc">Music video for an indie artist's debut EP. One continuous take across four practice rooms — a study in choreographed camera movement and motivated lighting.</p>
-      <div class="project-tags">
-        <span class="tag">Music Video</span>
-        <span class="tag">DP & Editor</span>
-        <span class="tag">Premiere Pro</span>
-      </div>
+    <div class="focus-row">
+      <div class="focus-num">— 02</div>
+      <div class="focus-name"><em>Documentary</em></div>
+      <div class="focus-kr">다큐멘터리</div>
     </div>
-
-    <div class="project-card">
-      <div class="project-arrow">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M7 17L17 7M17 7H7M17 7V17"/>
-        </svg>
-      </div>
-      <div class="project-number">03 / 04</div>
-      <h3 class="project-title">Hangang, <span class="italic">Slowly</span></h3>
-      <p class="project-desc">A 22-minute observational documentary following three early-morning regulars at the Hangang river. No interviews, no narration — just patience and natural light.</p>
-      <div class="project-tags">
-        <span class="tag">Documentary</span>
-        <span class="tag">Director, DP</span>
-        <span class="tag">Sound Design</span>
-      </div>
+    <div class="focus-row">
+      <div class="focus-num">— 03</div>
+      <div class="focus-name"><em>Interactive Art</em></div>
+      <div class="focus-kr">인터랙티브 아트</div>
     </div>
-
-    <div class="project-card">
-      <div class="project-arrow">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M7 17L17 7M17 7H7M17 7V17"/>
-        </svg>
-      </div>
-      <div class="project-number">04 / 04</div>
-      <h3 class="project-title">Title <span class="italic">Cards</span></h3>
-      <p class="project-desc">A self-initiated series re-imagining title sequences for ten favorite films — kinetic typography, hand-drawn frames, and analog grain. Released monthly on Vimeo.</p>
-      <div class="project-tags">
-        <span class="tag">Motion Design</span>
-        <span class="tag">After Effects</span>
-        <span class="tag">Cinema 4D</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section id="skills">
-  <div class="section-label">toolkit</div>
-  <h2 class="about-title" style="max-width: 700px; margin-bottom: 16px;">Tools I reach for, <em>often</em>.</h2>
-
-  <div class="skills-grid">
-    <div class="skill-group">
-      <h3>Editing & Post</h3>
-      <ul class="skill-list">
-        <li>DaVinci Resolve <span>daily</span></li>
-        <li>Premiere Pro <span>daily</span></li>
-        <li>Final Cut Pro <span>often</span></li>
-        <li>Pro Tools <span>often</span></li>
-        <li>Avid Media Composer <span>learning</span></li>
-      </ul>
-    </div>
-
-    <div class="skill-group">
-      <h3>Motion & VFX</h3>
-      <ul class="skill-list">
-        <li>After Effects <span>daily</span></li>
-        <li>Cinema 4D <span>often</span></li>
-        <li>Blender <span>often</span></li>
-        <li>Nuke <span>sometimes</span></li>
-        <li>Houdini <span>learning</span></li>
-      </ul>
-    </div>
-
-    <div class="skill-group">
-      <h3>Camera & Craft</h3>
-      <ul class="skill-list">
-        <li>Sony FX3, A7S III <span>daily</span></li>
-        <li>Lighting & Grip <span>often</span></li>
-        <li>Color Grading <span>obsession</span></li>
-        <li>Sound Design <span>often</span></li>
-        <li>Screenwriting <span>obsession</span></li>
-      </ul>
+    <div class="focus-row">
+      <div class="focus-num">— 04</div>
+      <div class="focus-name"><em>E-Sports</em></div>
+      <div class="focus-kr">이스포츠</div>
     </div>
   </div>
 </section>
-
+ 
+<section id="tools">
+  <div class="section-num"><span>03</span><span>Tools</span></div>
+  <h2 class="col-heading" style="max-width: 720px;">Software I <em>actually</em> work in.</h2>
+ 
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-num">— 01</div>
+      <div class="tool-name">Premiere Pro</div>
+      <div class="tool-cat">Editing</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-num">— 02</div>
+      <div class="tool-name">After Effects</div>
+      <div class="tool-cat">Motion · Compositing</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-num">— 03</div>
+      <div class="tool-name">TouchDesigner</div>
+      <div class="tool-cat">Real-time · Interactive</div>
+    </div>
+  </div>
+</section>
+ 
+<section class="next-section" id="next">
+  <div class="next-label">— What's Next —</div>
+  <h2 class="next-statement">
+    Headed toward the<br>
+    <em>art exhibition</em> field.
+  </h2>
+</section>
+ 
 <section class="contact" id="contact">
-  <div class="section-label" style="justify-content: center;">say hello</div>
-  <h2>Let's make <em>something</em><br>worth keeping.</h2>
+  <div class="section-num" style="justify-content: center; margin-bottom: 32px;"><span>04</span><span>Contact</span></div>
+  <p class="contact-prompt">Get in touch —</p>
   <a href="mailto:mainjoon@naver.com" class="contact-email">mainjoon@naver.com</a>
-  <div class="contact-links">
-    <a href="#">Vimeo</a>
-    <a href="#">Instagram</a>
-    <a href="#">YouTube</a>
-    <a href="#">LinkedIn</a>
-  </div>
 </section>
-
+ 
 <footer>
-  <span>© 2026 AhnJoonYong</span>
-  <span>Built in Seoul · Shot on natural light</span>
+  <span>© 2026 Ahn Joon Yong</span>
+  <span>Seoul · 서울</span>
 </footer>
-
+ 
 <script>
-  // Subtle mouse-follow glow on project cards
-  document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty('--mx', x + '%');
-      card.style.setProperty('--my', y + '%');
+  // Subtle generative canvas — a quiet nod to TouchDesigner / interactive art
+  const canvas = document.getElementById('canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let w, h, mouse = { x: -999, y: -999 };
+ 
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+      w = rect.width;
+      h = rect.height;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+ 
+    canvas.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
     });
-  });
+    canvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+ 
+    let t = 0;
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+ 
+      const lines = 20;
+      for (let i = 0; i < lines; i++) {
+        const y = (h / lines) * i + (h / lines / 2);
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(26, 23, 21, ${0.05 + (i / lines) * 0.05})`;
+        ctx.lineWidth = 1;
+ 
+        for (let x = 0; x <= w; x += 3) {
+          let offset = Math.sin((x * 0.012) + t + (i * 0.18)) * 5;
+ 
+          const dx = x - mouse.x;
+          const dy = y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 100) {
+            offset += (100 - dist) * 0.18 * Math.sin(t * 1.5 + i * 0.3);
+          }
+ 
+          if (x === 0) ctx.moveTo(x, y + offset);
+          else ctx.lineTo(x, y + offset);
+        }
+        ctx.stroke();
+      }
+ 
+      t += 0.014;
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
 </script>
-
+ 
 </body>
 </html>
+ 
